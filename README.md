@@ -2,9 +2,9 @@
 
 Better Flags is a lightweight SimHub plugin that provides reliable, LED-ready flag states for **Le Mans Ultimate**. It is designed for dashboards, flag displays, RGB matrices and other SimHub profiles that need clear `0/1` outputs instead of broad or inconsistent in-game warnings.
 
-**[Download BetterFlags.dll](https://raw.githubusercontent.com/Sidyk/BetterFlags/main/BetterFlags.dll?v=1.1.0.5&build=DF87CA59)**
+**[Download BetterFlags.dll](https://raw.githubusercontent.com/Sidyk/BetterFlags/main/BetterFlags.dll?v=1.2)**
 
-Current version: **1.1.0.5** — [changelog](CHANGELOG.md)
+Current version: **1.2** — [changelog](CHANGELOG.md)
 
 ## What it does
 
@@ -15,10 +15,11 @@ The plugin provides:
 - **Yellow Flag** for a confirmed stopped or very slow car ahead
 - **Double Yellow** when multiple confirmed incidents form a nearby cluster
 - **Slow Car / White Flag (testing)** for a significantly slower moving car ahead
-- **Blue Flag** from LMU's native signal, optionally extended by **Enhanced Blue Awareness (experimental)** for faster-class traffic approaching from behind
+- **Blue Flag** from LMU's native signal, optionally extended by **Enhanced Blue Awareness** for faster-class traffic approaching from behind
 - **Green Flag** at the race start and optionally after passing a local Yellow incident
-- **Last Lap (testing)** detection for timed races
+- **Last Lap** detection for timed races
 - **Checkered Flag** near the finish of the player's final lap
+- **Meatball** for punctures, detached wheels, fully damaged suspension or a missing rear wing
 
 All detection profiles, confirmation times, display distances and expert speed thresholds can be configured from the plugin's settings page.
 
@@ -40,11 +41,9 @@ The runtime priority is:
 
 **Yellow > White > Blue > Green > Clear**
 
-Only the highest-priority color flag is exposed at a time. `LastLap` and `Checkered` are independent outputs and do not participate in this priority chain.
+Only the highest-priority color flag is exposed at a time. `LastLap`, `Checkered` and `Meatball` are independent outputs and do not participate in this priority chain.
 
 ## Last Lap and Checkered
-
-> **Testing:** Last Lap is still being validated across different timed-race formats and track lengths.
 
 For timed Race sessions, Better Flags compares the overall leader's predicted finish with the player's upcoming start/finish crossings. It uses recent representative lap times and timing-based track progress, with an uncertainty range. Predictions are revised as the leader and pace change. Last Lap is an estimate: ambiguous or missing data can delay or suppress the warning.
 
@@ -58,15 +57,35 @@ Last Lap behavior:
 
 `LMUFlags.Checkered` is independent of the Last Lap prediction. For a player behind the overall leader, a confirmed leader finish enables Checkered within the configured distance (default **300 m**). If the player leads, the race timer must have actually expired. The player's own finished status also activates Checkered, even when confirmation arrives at the line. It remains active after finishing and clears on returning to the garage or a session reset. Finish decisions are recorded in the SimHub log for troubleshooting.
 
-## Features currently in testing
+## Enhanced Blue Awareness
 
-On the first start with the updated 1.1.0.3 hotfix, Enhanced Blue Awareness is enabled once, including for users who previously disabled it. This migration is saved immediately. You can turn it off again; later starts respect your choice.
+Enhanced Blue Awareness is a stable feature in 1.2. It supplements LMU's native Blue Flag during live races when faster-class traffic on the same or fewer completed laps approaches from behind.
 
-- **Slow Car / White Flag** detects a confirmed, significantly slower moving car ahead. Its confirmation and display thresholds can be tuned in the plugin settings.
-- **Last Lap** predicts the final lap of timed races and may still need adjustment for unusual race formats.
-- **Enhanced Blue Awareness (experimental)** supplements the official LMU Blue Flag during races. It warns when faster-class traffic on the same or fewer completed laps reaches 0.8 seconds behind the player within a 500 m scan range. If the car falls back beyond 0.8 seconds for 2 seconds, its warning is released with the existing approximately 1-second hold. Cars that pass, disappear, enter the pits or leave the scan range also stop being tracked. Eligible cars can trigger again when they return within 0.8 seconds. The native Blue Flag continues to work normally.
+- Default time gap: **1.0 second**, adjustable from **0.1 to 5.0 seconds** in settings.
+- Physical scan range: **500 metres**.
+- Activation requires a shrinking physical gap observed for at least **200 ms**.
+- Once active, the warning can remain visible within the configured gap even if the approaching car temporarily stops closing.
+- Cars beyond the configured gap for 2 seconds are released, followed by the approximately 1-second hold.
+- Cars that pass, disappear, enter the pits or leave the scan range stop being tracked.
 
-Before activation, Enhanced Blue also confirms a shrinking physical gap over an observation interval of at least **200 ms**, without a minimum closing-speed threshold. Being nearby alone is not enough. Once activated, the warning stays active within **0.8 seconds** even if the car temporarily stops closing, such as through a corner. Missing or stale approach history must be established again before a new activation.
+LMU's native Blue Flag continues to work normally.
+
+## Meatball
+
+A single **Enabled/Disabled** option controls the damage advisory. It activates for:
+
+- a punctured tyre;
+- a detached wheel;
+- fully damaged suspension at any wheel (**100% damage**);
+- a missing rear wing.
+
+The same detection rules and part mapping apply across all vehicle classes. Rear-wing loss mapping was verified on the tested Oreca; not every vehicle model has been tested.
+
+Partial suspension damage, body dents, steering offset and engine failure do not trigger Meatball in 1.2. A stopped healthy engine can expose the same basic telemetry values as a destroyed engine.
+
+An active Meatball is hidden while the car is stopped at its pit service position with a selected **Repair Body** or **Repair All** plan. Damage is checked again on departure: if repairs were interrupted and a qualifying fault remains, the warning returns. Returning to the garage clears the warning.
+
+**Slow Car / White Flag remains a testing feature.** Enhanced Blue Awareness and Last Lap are no longer marked experimental/testing.
 
 ## SimHub properties
 
@@ -78,8 +97,9 @@ Enhanced Blue recognizes `HY`, `Hyper`, `Hypercar`, `LMH` and `LMDH` as the fast
 | `LMUFlags.White` | `0`, `1` | Slow Car warning (testing) |
 | `LMUFlags.Blue` | `0`, `1` | Native LMU Blue Flag or optional Enhanced Blue Awareness |
 | `LMUFlags.Green` | `0`, `1` | Race-start Green or Green after passing Yellow |
-| `LMUFlags.LastLap` | `0`, `1` | Final lap warning in a timed race (testing) |
+| `LMUFlags.LastLap` | `0`, `1` | Final lap warning in a timed race |
 | `LMUFlags.Checkered` | `0`, `1` | Checkered Flag at the end of the race |
+| `LMUFlags.Meatball` | `0`, `1` | Serious damage advisory, suppressed during planned pit service |
 | `LMUFlags.State` | text | `CLEAR`, `GREEN`, `BLUE`, `WHITE`, `YELLOW` or `DOUBLE YELLOW` |
 | `LMUFlags.IncidentDistance` | metres | Distance to the currently displayed local incident |
 | `LMUFlags.IncidentDriver` | text | Driver associated with the current local incident |
@@ -102,11 +122,11 @@ The plugin includes three detection profiles:
 
 Advanced settings expose Yellow and White sample intervals, required confirmations and track scanning distance. The Flag Display section controls when confirmed warnings appear and how long they remain visible. Expert settings unlock Double Yellow cluster distance and speed thresholds. Contextual `?` tooltips explain the effect of each option.
 
-Green at race start can be disabled or shown for the first sector, half lap or complete first lap. Green after Yellow and experimental Enhanced Blue Awareness can be enabled or disabled separately.
+Green at race start can be disabled or shown for the first sector, half lap or complete first lap. Green after Yellow and Enhanced Blue Awareness can be enabled or disabled separately.
 
 ## iFlag LED Profile
 
-The plugin includes an installable **iFlag 8×8 RGB Matrix** profile with animated Green, Yellow, Double Yellow, Blue, Slow Car, Last Lap and Checkered displays. In LMU it uses Better Flags outputs; other games keep using their native SimHub flags.
+The plugin includes an installable **iFlag 8×8 RGB Matrix** profile with animated Green, Yellow, Double Yellow, Blue, Slow Car, Meatball, Last Lap and Checkered displays. In LMU it uses Better Flags outputs; other games keep using their native SimHub flags.
 
 The profile installer:
 
@@ -119,7 +139,7 @@ The profile installer:
 
 ## Installation
 
-1. [Download `BetterFlags.dll`](https://raw.githubusercontent.com/Sidyk/BetterFlags/main/BetterFlags.dll?v=1.1.0.5&build=DF87CA59).
+1. [Download `BetterFlags.dll`](https://raw.githubusercontent.com/Sidyk/BetterFlags/main/BetterFlags.dll?v=1.2).
 2. Close SimHub.
 3. Copy the DLL to `C:\Program Files (x86)\SimHub`.
 4. If Windows blocks the file, open its **Properties** and select **Unblock**.
@@ -133,8 +153,8 @@ The plugin checks this repository's `version.json` once at startup and shows a o
 
 Better Flags performs only two types of network request:
 
-- a read-only request to LMU's local REST API for Private Qualifying detection
-- a request to this GitHub repository for update information
+- read-only requests to LMU's local REST API for Private Qualifying, damage, repair-plan and steering diagnostics
+- requests to this GitHub repository for update information and the DLL when an update is requested
 
 Network failures never stop flag detection from running.
 

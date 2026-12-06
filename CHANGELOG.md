@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2
+
+- Added Meatball with one Enabled/Disabled switch: punctures, detached wheels, fully damaged suspension and a missing rear wing.
+- Apply the same damage mapping across all vehicle classes; no class-specific rear-wing restriction.
+- Hide active Meatball during planned pit repairs and reassess remaining faults on departure, including interrupted repairs.
+- Exclude body dents, partial suspension damage, steering offset and engine failure from Meatball activation.
+- Added the Meatball pattern to the bundled iFlag profile.
+- Enhanced Blue defaults to a 1.0-second time gap, adjustable from 0.1 to 5.0 seconds.
+- Enhanced Blue Awareness and Last Lap are no longer marked experimental/testing. Slow Car remains in testing.
+- Version shown to users and the updater: 1.2.
+
 ## 1.1.0.5 — HOTFIX
 
 - Enhanced Blue now requires a shrinking physical gap over an observation interval of at least 200 ms before activation within 0.8 seconds behind.
