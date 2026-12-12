@@ -6,18 +6,6 @@ Better Flags is a lightweight SimHub plugin that provides reliable, LED-ready fl
 
 Current version: **1.3** — [changelog](CHANGELOG.md)
 
-## On-screen overlay and OBS
-
-Enhance your awareness on track.
-
-Open the **Overlay** tab and choose a style from its visual selector. Enable **Preview / unlock position**, drag the flag below your virtual mirror, then untick Preview to lock it. Position and appearance are saved automatically. Scale the block uniformly or unlock its aspect ratio to adjust X and Y independently. Text size is adjustable.
-
-Available styles are **Classic**, **Minimal**, **Motorsport**, **Compact** and **Informative**. Informative shows incident distance when available. Pit requests use a lime wrench, and SG/DT penalties use red indicators. Yellow, finish and Meatball take priority over pit/penalty indicators.
-
-Use **Windowed** or **Borderless** for the in-game overlay. Detected fullscreen blocks overlay activation. If LMU's own flag labels are enabled, a warning offers to disable them. This action closes LMU, backs up its settings, modifies only the flag-label value and restarts the game through Steam. The menu icon shows a red dot while either configuration warning applies.
-
-For streaming, enable **OBS browser source** and copy the URL into an OBS Browser source on the same PC. Start with a source size of **800 × 200 px**. OBS has its own style, size, aspect lock and text settings and works independently of the in-game overlay. The five-second test is visibly marked TEST.
-
 ## What it does
 
 LMU's native Yellow Flag may warn for an entire sector or the whole track. Better Flags follows cars physically ahead of the player, confirms their movement over multiple samples and displays a local warning only when the incident is inside the configured range.
@@ -148,6 +136,18 @@ The profile installer:
 - preserves the user's Gear, native Flags and Spotter Overlay enable/disable choices
 - can restore the previous backup or switch the profile to native SimHub flags only
 - provides **EXPORT IFLAG PROFILE** to save the bundled profile as a `.ledsprofile` file at a chosen location, even before installation
+
+## On-screen overlay and OBS
+
+Both the in-game overlay and the OBS browser source are off by default. You can enable each one independently in the **Overlay** tab.
+
+Select **Enable flag overlay** and choose a style from the preview list. Enable **Preview / unlock position**, drag the flag below your virtual mirror, then untick Preview to lock it. Position and appearance are saved automatically. Scale the block uniformly or unlock its aspect ratio to adjust X and Y independently. Text size is adjustable.
+
+Available styles are **Classic**, **Minimal**, **Motorsport**, **Compact** and **Informative**. Informative shows incident distance when available. Pit requests use a lime wrench, and SG/DT penalties use red indicators. Yellow, finish and Meatball take priority over pit/penalty indicators.
+
+Use **Windowed** or **Borderless** for the in-game overlay. Detected fullscreen blocks overlay activation. If LMU's own flag labels are enabled, a warning offers to disable them. This action closes LMU, backs up its settings, modifies only the flag-label value and restarts the game through Steam. The menu icon shows a red dot while either configuration warning applies.
+
+For streaming, enable **OBS browser source** and copy the URL into an OBS Browser source on the same PC. Start with a source size of **800 × 200 px**. OBS has its own style, size, aspect lock and text settings and works independently of the in-game overlay. The five-second test is visibly marked TEST.
 
 ## Installation
 
