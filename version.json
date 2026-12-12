@@ -1,6 +1,6 @@
 {
-  "version": "1.2",
-  "downloadUrl": "https://raw.githubusercontent.com/Sidyk/BetterFlags/main/BetterFlags.dll?v=1.2",
-  "sha256": "E8B41CE731EC6B8F9A812D611C84C2A2658A16C4B985FEAA13F95B72445D4CF3",
-  "changelog": "Meatball for punctures, detached wheels, fully damaged suspension and missing rear wing across all classes, with planned pit-repair suppression. Enhanced Blue: adjustable 1.0 s default gap. Enhanced Blue and Last Lap are now stable. Engine failure detection excluded."
+  "version": "1.3",
+  "downloadUrl": "https://raw.githubusercontent.com/Sidyk/BetterFlags/main/BetterFlags.dll?v=1.3",
+  "sha256": "20409342A7CAFD540A21A74A672E652591EFC09C381B089B2A5C3B19485F62D9",
+  "changelog": "Custom on-screen overlays with five styles, drag positioning and independent scaling. OBS browser source with separate settings. Pit request, SG and DT indicators. Fullscreen and native-flag warnings, automatic LMU restart after disabling in-game labels, and improved race-start Green handling."
 }

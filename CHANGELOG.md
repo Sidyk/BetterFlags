@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.3
+
+- Added an on-screen flag overlay with drag positioning, resolution-aware sizing, aspect locking, independent width/height controls and adjustable text size.
+- Choose Classic, Minimal, Motorsport, Compact or Informative, with visual previews in the style selector.
+- Added a transparent OBS browser source with independent style, size, aspect and text settings. Use http://127.0.0.1:18765/ on the same PC as SimHub.
+- Added lime pit-request indicators with a wrench symbol and red SG/DT penalty indicators in the overlay and OBS. Penalty types use LMU's local LiveStandings WebSocket.
+- Added fullscreen detection, prominent configuration warnings and a red menu-icon notification. In-game overlay activation is unavailable in detected fullscreen.
+- Added a button to turn off LMU's in-game flag labels. It closes the game, backs up Settings.JSON, changes only Driver Overlay Flags, and relaunches LMU through Steam.
+- Improved race-start Green handling for single-class and multiclass races and temporary missing position data.
+- Updated the plugin icon spacing and the description to Enhance your awareness on track.
+
+Validation includes automated engine tests, penalty-payload parsing, isolated JSON edits, overlay rendering and OBS browser-source tests. SG/DT activation during a live penalty and the complete LMU close/relaunch workflow still need gameplay verification.
+
+
+
 ## 1.2
 
 - Added Meatball with one Enabled/Disabled switch: punctures, detached wheels, fully damaged suspension and a missing rear wing.

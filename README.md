@@ -2,9 +2,21 @@
 
 Better Flags is a lightweight SimHub plugin that provides reliable, LED-ready flag states for **Le Mans Ultimate**. It is designed for dashboards, flag displays, RGB matrices and other SimHub profiles that need clear `0/1` outputs instead of broad or inconsistent in-game warnings.
 
-**[Download BetterFlags.dll](https://raw.githubusercontent.com/Sidyk/BetterFlags/main/BetterFlags.dll?v=1.2)**
+**[Download BetterFlags.dll](https://raw.githubusercontent.com/Sidyk/BetterFlags/main/BetterFlags.dll?v=1.3)**
 
-Current version: **1.2** — [changelog](CHANGELOG.md)
+Current version: **1.3** — [changelog](CHANGELOG.md)
+
+## On-screen overlay and OBS
+
+Enhance your awareness on track.
+
+Open the **Overlay** tab and choose a style from its visual selector. Enable **Preview / unlock position**, drag the flag below your virtual mirror, then untick Preview to lock it. Position and appearance are saved automatically. Scale the block uniformly or unlock its aspect ratio to adjust X and Y independently. Text size is adjustable.
+
+Available styles are **Classic**, **Minimal**, **Motorsport**, **Compact** and **Informative**. Informative shows incident distance when available. Pit requests use a lime wrench, and SG/DT penalties use red indicators. Yellow, finish and Meatball take priority over pit/penalty indicators.
+
+Use **Windowed** or **Borderless** for the in-game overlay. Detected fullscreen blocks overlay activation. If LMU's own flag labels are enabled, a warning offers to disable them. This action closes LMU, backs up its settings, modifies only the flag-label value and restarts the game through Steam. The menu icon shows a red dot while either configuration warning applies.
+
+For streaming, enable **OBS browser source** and copy the URL into an OBS Browser source on the same PC. Start with a source size of **800 × 200 px**. OBS has its own style, size, aspect lock and text settings and works independently of the in-game overlay. The five-second test is visibly marked TEST.
 
 ## What it does
 
@@ -139,7 +151,7 @@ The profile installer:
 
 ## Installation
 
-1. [Download `BetterFlags.dll`](https://raw.githubusercontent.com/Sidyk/BetterFlags/main/BetterFlags.dll?v=1.2).
+1. [Download `BetterFlags.dll`](https://raw.githubusercontent.com/Sidyk/BetterFlags/main/BetterFlags.dll?v=1.3).
 2. Close SimHub.
 3. Copy the DLL to `C:\Program Files (x86)\SimHub`.
 4. If Windows blocks the file, open its **Properties** and select **Unblock**.
@@ -151,12 +163,15 @@ No additional libraries are required beyond a normal SimHub installation.
 
 The plugin checks this repository's `version.json` once at startup and shows a one-time notification when a newer version is available. **Update & Restart** downloads the DLL, validates its SHA-256 checksum and assembly version, installs it with rollback protection and restarts SimHub.
 
-Better Flags performs only two types of network request:
+Better Flags uses these network connections:
 
 - read-only requests to LMU's local REST API for Private Qualifying, damage, repair-plan and steering diagnostics
 - requests to this GitHub repository for update information and the DLL when an update is requested
 
-Network failures never stop flag detection from running.
+- a read-only connection to LMU's local LiveStandings WebSocket for SG/DT penalties
+- a loopback-only browser-source server on port 18765 while OBS support is enabled
+
+Network failures do not interrupt local telemetry processing. Unavailable or stale penalty data clears the penalty indicator.
 
 ## Support
 
