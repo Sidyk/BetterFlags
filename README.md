@@ -2,9 +2,9 @@
 
 Better Flags is a lightweight SimHub plugin that provides reliable, LED-ready flag states for **Le Mans Ultimate**. It is designed for dashboards, flag displays, RGB matrices and other SimHub profiles that need clear `0/1` outputs instead of broad or inconsistent in-game warnings.
 
-**[Download BetterFlags.dll](https://raw.githubusercontent.com/Sidyk/BetterFlags/main/BetterFlags.dll?v=1.3)**
+**[Download BetterFlags.dll](https://raw.githubusercontent.com/Sidyk/BetterFlags/main/BetterFlags.dll?v=1.3.1)**
 
-Current version: **1.3** — [changelog](CHANGELOG.md)
+Current version: **1.3.1 — Small tweaks and QOL** — [changelog](CHANGELOG.md)
 
 ## What it does
 
@@ -141,17 +141,17 @@ The profile installer:
 
 Both the in-game overlay and the OBS browser source are off by default. You can enable each one independently in the **Overlay** tab.
 
-Select **Enable flag overlay** and choose a style from the preview list. Enable **Preview / unlock position**, drag the flag below your virtual mirror, then untick Preview to lock it. Position and appearance are saved automatically. Scale the block uniformly or unlock its aspect ratio to adjust X and Y independently. Text size is adjustable.
+Select **Enable flag overlay** and choose a style from the preview list. Enable **Preview / unlock position**, drag the flag below your virtual mirror, then untick Preview to lock it. Position and appearance are saved automatically. Scale the block uniformly or unlock its aspect ratio to adjust X and Y independently. Text size is adjustable. **Informative** always shows text and hides its distance line at zero or when unavailable. The **Flag colors** section offers a spectrum picker and **Reset to default**. Optional **Blink flags** shows a speed slider. In Minimal and Motorsport, the background remains visible while flag elements blink. These custom colors and additional blinking affect only the in-game overlay. OBS retains its standard appearance. The default Blue is now brighter (#009DFF).
 
 Available styles are **Classic**, **Minimal**, **Motorsport**, **Compact** and **Informative**. Informative shows incident distance when available. Pit requests use a lime wrench, and SG/DT penalties use red indicators. Yellow, finish and Meatball take priority over pit/penalty indicators.
 
 Use **Windowed** or **Borderless** for the in-game overlay. Detected fullscreen blocks overlay activation. If LMU's own flag labels are enabled, a warning offers to disable them. This action closes LMU, backs up its settings, modifies only the flag-label value and restarts the game through Steam. The menu icon shows a red dot while either configuration warning applies.
 
-For streaming, enable **OBS browser source** and copy the URL into an OBS Browser source on the same PC. Start with a source size of **800 × 200 px**. OBS has its own style, size, aspect lock and text settings and works independently of the in-game overlay. The five-second test is visibly marked TEST.
+For streaming, enable **OBS browser source** and copy the URL into an OBS Browser source on the same PC. Start with a source size of **800 × 200 px**. OBS has its own style, size, aspect lock and text settings and works independently of the in-game overlay. Use **Preview in OBS** to keep a selected flag visible until switched off, or use the five-second test. Both are marked PREVIEW. **Open in browser** opens the local source directly.
 
 ## Installation
 
-1. [Download `BetterFlags.dll`](https://raw.githubusercontent.com/Sidyk/BetterFlags/main/BetterFlags.dll?v=1.3).
+1. [Download `BetterFlags.dll`](https://raw.githubusercontent.com/Sidyk/BetterFlags/main/BetterFlags.dll?v=1.3.1).
 2. Close SimHub.
 3. Copy the DLL to `C:\Program Files (x86)\SimHub`.
 4. If Windows blocks the file, open its **Properties** and select **Unblock**.

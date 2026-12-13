@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.3.1 — Small tweaks and QOL
+
+- Added persistent OBS Preview with a flag selector and an Open in browser button.
+- Added optional blinking for the in-game overlay, with a Slow–Fast speed slider. Minimal and Motorsport keep their backgrounds visible while the flag elements blink.
+- Added per-flag color selection with a full color spectrum and Reset to default. Personal colors and extra blinking apply only to the in-game overlay. OBS retains its standard flag colors and animations.
+- Changed the default Blue to a brighter #009DFF. Existing custom colors are preserved, while the previous default migrates to the new blue.
+- Informative always displays text, including pit-request and Meatball labels. Its distance line hides at zero or when distance is unavailable and stays hidden for an incident whose zero-distance point has been reached.
+- Improved style-list proportions and the Informative thumbnail.
+
+
+
 ## 1.3
 
 - Added an on-screen flag overlay with drag positioning, resolution-aware sizing, aspect locking, independent width/height controls and adjustable text size.
