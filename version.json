@@ -1,6 +1,6 @@
 {
-  "version": "1.3.1",
-  "downloadUrl": "https://raw.githubusercontent.com/Sidyk/BetterFlags/main/BetterFlags.dll?v=1.3.1",
-  "sha256": "F7E8614A418BABC277EBC6E364D6FF2CC588CE390F8B721BCA6651EEC74A1E41",
-  "changelog": "Small tweaks and QOL. Persistent OBS Preview and Open in browser. Personal overlay colors with reset, optional blinking with adjustable speed and preserved Minimal/Motorsport backgrounds. Brighter default Blue. Informative always shows text and hides the distance line at zero."
+  "version": "1.3.2",
+  "downloadUrl": "https://raw.githubusercontent.com/Sidyk/BetterFlags/main/BetterFlags.dll?v=1.3.2",
+  "sha256": "AB0B5B17772984AA8F596DCA251E9BDA99ADD8B36EFA6A9AAE854408E32B4CBE",
+  "changelog": "Overlay improvements and fixes. Peripheral Warning, three player overlay slots, refined Motorsport LEDs and pit wrench, finer positioning and collapsible colors. OBS distance and priority fixes. Rear-wing exceptions for Corvette and Porsche Hypercar/963."
 }

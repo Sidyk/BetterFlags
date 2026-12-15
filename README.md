@@ -77,7 +77,7 @@ A single **Enabled/Disabled** option controls the damage advisory. It activates 
 - a punctured tyre;
 - a detached wheel;
 - fully damaged suspension at any wheel (**100% damage**);
-- a missing rear wing.
+- a missing rear wing (excluded for Corvette and Porsche Hypercar/963).
 
 The same detection rules and part mapping apply across all vehicle classes. Rear-wing loss mapping was verified on the tested Oreca; not every vehicle model has been tested.
 
@@ -141,9 +141,9 @@ The profile installer:
 
 Both the in-game overlay and the OBS browser source are off by default. You can enable each one independently in the **Overlay** tab.
 
-Select **Enable flag overlay** and choose a style from the preview list. Enable **Preview / unlock position**, drag the flag below your virtual mirror, then untick Preview to lock it. Position and appearance are saved automatically. Scale the block uniformly or unlock its aspect ratio to adjust X and Y independently. Text size is adjustable. **Informative** always shows text and hides its distance line at zero or when unavailable. The **Flag colors** section offers a spectrum picker and **Reset to default**. Optional **Blink flags** shows a speed slider. In Minimal and Motorsport, the background remains visible while flag elements blink. These custom colors and additional blinking affect only the in-game overlay. OBS retains its standard appearance. The default Blue is now brighter (#009DFF).
+Select **Enable flag overlay** and choose a style from the preview list. Enable **Preview / unlock position**, drag the flag below your virtual mirror, then untick Preview to lock it. Position and appearance are saved automatically. Scale the block uniformly or unlock its aspect ratio to adjust X and Y independently. Text size is adjustable. **Informative** always shows text and hides its distance line at zero or when unavailable. The **Flag colors** section offers a spectrum picker and **Reset to default**. Optional **Blink flags** shows a speed slider. Double Yellow, Pit Request and SG/DT are excluded from extra blinking. Peripheral Warning has no background and animates its arrows inward. Motorsport retains grey LEDs during the off phase. In Minimal and Motorsport, the background remains visible while flag elements blink. These custom colors and additional blinking affect only the in-game overlay. OBS retains its standard appearance. The default Blue is now brighter (#009DFF).
 
-Available styles are **Classic**, **Minimal**, **Motorsport**, **Compact** and **Informative**. Informative shows incident distance when available. Pit requests use a lime wrench, and SG/DT penalties use red indicators. Yellow, finish and Meatball take priority over pit/penalty indicators.
+Available styles are **Classic**, **Minimal**, **Motorsport**, **Compact**, **Informative** and **Peripheral Warning**. Informative shows incident distance when available. Pit requests use a lime wrench, and SG/DT penalties use red indicators. The player overlay has three independent slots: track flags, Pit Request and SG/DT. Active blocks are centred as a group. OBS displays one flag, prioritising Yellow/Double Yellow, Blue, Meatball, Green, Slow Car, Finish, Last Lap, Pit Request, then SG/DT.
 
 Use **Windowed** or **Borderless** for the in-game overlay. Detected fullscreen blocks overlay activation. If LMU's own flag labels are enabled, a warning offers to disable them. This action closes LMU, backs up its settings, modifies only the flag-label value and restarts the game through Steam. The menu icon shows a red dot while either configuration warning applies.
 

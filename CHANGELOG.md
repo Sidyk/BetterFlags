@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.3.2 — Overlay improvements and fixes
+
+- Added Peripheral Warning: transparent background, central text and inward-moving arrows when personal blinking is enabled.
+- Added three independent in-game slots: track flags, Pit Request, and SG/DT. Active blocks are centred as a group, with multi-flag preview controls.
+- OBS continues to display one flag. Priority: Yellow/Double Yellow, Blue, Meatball, Green, Slow Car, Finish, Last Lap, Pit Request, SG/DT.
+- Extra blinking excludes Double Yellow, Pit Request and SG/DT. Double Yellow retains its built-in animation.
+- Motorsport keeps grey LEDs visible during the off phase and uses a grouped LED chequered finish pattern.
+- Updated the pit-request wrench in every style except Peripheral Warning.
+- Added finer position controls, a clearer drag-and-drop preview hint and a collapsed Flag Colors section.
+- Fixed OBS incident distances appearing outside Informative.
+- Excluded rear-wing detection for Corvette and Porsche Hypercar/963 to prevent false Meatball warnings. Other damage triggers remain active.
+
 ## 1.3.1 — Small tweaks and QOL
 
 - Added persistent OBS Preview with a flag selector and an Open in browser button.
