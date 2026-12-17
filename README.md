@@ -2,9 +2,9 @@
 
 Better Flags is a lightweight SimHub plugin that provides reliable, LED-ready flag states for **Le Mans Ultimate**. It is designed for dashboards, flag displays, RGB matrices and other SimHub profiles that need clear `0/1` outputs instead of broad or inconsistent in-game warnings.
 
-**[Download BetterFlags.dll](https://raw.githubusercontent.com/Sidyk/BetterFlags/main/BetterFlags.dll?v=1.3.2)**
+**[Download BetterFlags.dll](https://raw.githubusercontent.com/Sidyk/BetterFlags/main/BetterFlags.dll?v=1.3.3)**
 
-Current version: **1.3.2 — Overlay improvements and fixes** — [changelog](CHANGELOG.md)
+Current version: **1.3.3 — Overlay refinements and experimental engine detection** — [changelog](CHANGELOG.md)
 
 ## What it does
 
@@ -151,7 +151,7 @@ For streaming, enable **OBS browser source** and copy the URL into an OBS Browse
 
 ## Installation
 
-1. [Download `BetterFlags.dll`](https://raw.githubusercontent.com/Sidyk/BetterFlags/main/BetterFlags.dll?v=1.3.2).
+1. [Download `BetterFlags.dll`](https://raw.githubusercontent.com/Sidyk/BetterFlags/main/BetterFlags.dll?v=1.3.3).
 2. Close SimHub.
 3. Copy the DLL to `C:\Program Files (x86)\SimHub`.
 4. If Windows blocks the file, open its **Properties** and select **Unblock**.
@@ -178,3 +178,9 @@ Network failures do not interrupt local telemetry processing. Unavailable or sta
 [Join Discord](https://discord.com/invite/hf6hjW5jpz)
 
 [Support via PayPal](https://www.paypal.com/paypalme/MrSIdyk)
+
+### New in 1.3.3
+
+Minimal always shows colored text. Symbols preserve their proportions with independent X/Y scaling. Enable **Multi flag display** to show multiple track flags in the player overlay; use **Multiple flags** in Preview to inspect the layout. OBS continues to show one flag.
+
+Meatball includes **Experimental engine failure detection**, off by default. It requires prior driving with the engine running, engine stoppage outside the pits, ignition on, fuel and reported damage. Existing damage can qualify, so a stall may cause a false warning. This feature still needs live LMU validation.

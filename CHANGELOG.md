@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.3 — Overlay refinements and experimental engine detection
+
+- Preserve symbol proportions when independently scaling overlay width and height, including Meatball circles, Motorsport LEDs, arrows and pit-request icons. Applies to player overlay and OBS.
+- Minimal always displays text in the flag color, including Meatball and Pit Request.
+- Improved SG/DT styling for Minimal, Motorsport and Informative.
+- Added optional Multi flag display for the player overlay and a Multiple flags preview button. Disabled by default; OBS remains single-flag.
+- Added optional experimental engine-failure detection to Meatball, disabled by default. A previously running, moving car losing engine operation outside the pits with ignition on, fuel remaining and reported damage triggers a suspected-failure warning immediately. Existing damage qualifies, so a stall may produce a false warning. Live LMU telemetry validation is still required.
+
 ## 1.3.2 — Overlay improvements and fixes
 
 - Added Peripheral Warning: transparent background, central text and inward-moving arrows when personal blinking is enabled.

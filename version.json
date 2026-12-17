@@ -1,6 +1,6 @@
 {
-  "version": "1.3.2",
-  "downloadUrl": "https://raw.githubusercontent.com/Sidyk/BetterFlags/main/BetterFlags.dll?v=1.3.2",
-  "sha256": "AB0B5B17772984AA8F596DCA251E9BDA99ADD8B36EFA6A9AAE854408E32B4CBE",
-  "changelog": "Overlay improvements and fixes. Peripheral Warning, three player overlay slots, refined Motorsport LEDs and pit wrench, finer positioning and collapsible colors. OBS distance and priority fixes. Rear-wing exceptions for Corvette and Porsche Hypercar/963."
+  "version": "1.3.3",
+  "downloadUrl": "https://raw.githubusercontent.com/Sidyk/BetterFlags/main/BetterFlags.dll?v=1.3.3",
+  "sha256": "910A412437B4C067BB2457916FD592DA19F411DC1F558BFE64D8235D24135686",
+  "changelog": "Overlay scaling fixes, colored Minimal labels, improved penalty styles, optional multi-flag display and preview. Experimental engine-failure detection (disabled by default)."
 }
