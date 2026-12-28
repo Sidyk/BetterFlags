@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.3.1 — Improving performance
+
+- Improving performance.
+- Reduced telemetry allocations and unnecessary diagnostic work.
+- Cached telemetry member lookups and HUD settings reads.
+- Avoided redundant overlay positioning and disabled penalty monitoring when neither overlay nor OBS is enabled.
+
 ## 1.3.3 — Overlay refinements and experimental engine detection
 
 - Preserve symbol proportions when independently scaling overlay width and height, including Meatball circles, Motorsport LEDs, arrows and pit-request icons. Applies to player overlay and OBS.

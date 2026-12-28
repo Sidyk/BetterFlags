@@ -2,9 +2,9 @@
 
 Better Flags is a lightweight SimHub plugin that provides reliable, LED-ready flag states for **Le Mans Ultimate**. It is designed for dashboards, flag displays, RGB matrices and other SimHub profiles that need clear `0/1` outputs instead of broad or inconsistent in-game warnings.
 
-**[Download BetterFlags.dll](https://raw.githubusercontent.com/Sidyk/BetterFlags/main/BetterFlags.dll?v=1.3.3)**
+**[Download BetterFlags.dll](https://raw.githubusercontent.com/Sidyk/BetterFlags/main/BetterFlags.dll?v=1.3.3.1)**
 
-Current version: **1.3.3 — Overlay refinements and experimental engine detection** — [changelog](CHANGELOG.md)
+Current version: **1.3.3.1 — Improving performance** — [changelog](CHANGELOG.md)
 
 ## What it does
 
@@ -151,7 +151,7 @@ For streaming, enable **OBS browser source** and copy the URL into an OBS Browse
 
 ## Installation
 
-1. [Download `BetterFlags.dll`](https://raw.githubusercontent.com/Sidyk/BetterFlags/main/BetterFlags.dll?v=1.3.3).
+1. [Download `BetterFlags.dll`](https://raw.githubusercontent.com/Sidyk/BetterFlags/main/BetterFlags.dll?v=1.3.3.1).
 2. Close SimHub.
 3. Copy the DLL to `C:\Program Files (x86)\SimHub`.
 4. If Windows blocks the file, open its **Properties** and select **Unblock**.
@@ -178,6 +178,10 @@ Network failures do not interrupt local telemetry processing. Unavailable or sta
 [Join Discord](https://discord.com/invite/hf6hjW5jpz)
 
 [Support via PayPal](https://www.paypal.com/paypalme/MrSIdyk)
+
+### New in 1.3.3.1
+
+Improving performance: reduced per-update allocations and diagnostic work, cached telemetry member lookups and HUD settings reads, and avoided redundant overlay positioning.
 
 ### New in 1.3.3
 
