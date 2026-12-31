@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.3.2
+
+- Further performance improvements.
+
 ## 1.3.3.1 — Improving performance
 
 - Improving performance.

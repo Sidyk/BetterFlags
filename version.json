@@ -1,6 +1,6 @@
 {
-  "version": "1.3.3.1",
-  "downloadUrl": "https://raw.githubusercontent.com/Sidyk/BetterFlags/main/BetterFlags.dll?v=1.3.3.1",
-  "sha256": "D62A162CA9ECF3B8590936793111ED79C6E4814C0839F343B9F9860CC5361B43",
-  "changelog": "Improving performance."
+  "version": "1.3.3.2",
+  "downloadUrl": "https://raw.githubusercontent.com/Sidyk/BetterFlags/main/BetterFlags.dll?v=1.3.3.2",
+  "sha256": "62A694325496E8A8B3DDF5F9C9A650AA117E42595A8044605E62248CAD276041",
+  "changelog": "Further performance improvements."
 }
